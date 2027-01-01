@@ -1,0 +1,20 @@
+{
+  "title": "Add a task",
+  "subtitle": "Task details",
+  "inputs": {
+    "title": "Title",
+    "startDate": "Start date",
+    "endDate": "End date (optional)",
+    "urgent": "Urgent",
+    "description": "Description"
+  },
+  "buttons": {
+    "newTask": "New task",
+    "saving": "Saving...",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "createFailed": "Failed to create task. Please try again.",
+    "endBeforeStart": "The end cannot be before the start."
+  }
+}

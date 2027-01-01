@@ -1,0 +1,9 @@
+{
+  "description": "Description",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "urgent": "Urgent",
+  "yes": "Yes",
+  "no": "No",
+  "close": "Close"
+}

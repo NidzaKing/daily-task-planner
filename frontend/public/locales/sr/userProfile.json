@@ -1,0 +1,29 @@
+{
+  "title": "Korisnički podaci",
+  "form": {
+    "name": "Ime",
+    "lastName": "Prezime",
+    "email": "Email",
+    "username": "Korisničko ime"
+  },
+  "buttons": {
+    "back": "← Nazad na zadatke",
+    "update": "Ažuriraj podatke",
+    "save": "Sačuvaj promene",
+    "saving": "Čuvanje..."
+  },
+  "messages": {
+    "loading": "Učitavanje podataka...",
+    "error": "Greška pri učitavanju podataka"
+  },
+  "update": {
+    "title": "Izmena korisničkih podataka",
+    "backToProfile": "← Nazad na profil",
+    "errors": {
+      "required": "Korisničko ime i email su obavezni",
+      "invalidEmail": "Unesite ispravnu email adresu",
+      "conflict": "To korisničko ime ili email je već zauzet.",
+      "generic": "Čuvanje izmena nije uspelo. Pokušajte ponovo."
+    }
+  }
+}

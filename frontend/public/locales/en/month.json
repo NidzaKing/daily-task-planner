@@ -1,0 +1,32 @@
+{
+  "header": {
+    "back": "Go back to tasks",
+    "profile": "User Profile"
+  },
+  "calendar": {
+    "title": "{{month}} {{year}}",
+    "selectedDate": "{{month}} {{day}}, {{year}}",
+    "dayLabel": "{{month}} {{day}}, {{year}}, tasks: {{tasks}}",
+    "daysShort": ["M", "T", "W", "T", "F", "S", "S"],
+    "months": [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ],
+    "noTasks": "No tasks",
+    "dailyTasks": "Daily tasks",
+    "tasksFor": "Tasks for {{month}} {{day}}, {{year}}",
+    "buttons": {
+      "close": "Close",
+      "prev": "Previous month",
+      "next": "Next month",
+      "today": "Today"
+    }
+  },
+  "states": {
+    "loading": "Loading tasks...",
+    "urgent": "Urgent"
+  },
+  "errors": {
+    "load": "Could not load your tasks. Please try again."
+  }
+}

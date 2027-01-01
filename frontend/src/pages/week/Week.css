@@ -1,0 +1,164 @@
+/* All classes are prefixed with "week-": Vite bundles CSS globally, so generic names would leak to other pages. */
+.week-page {
+  min-height: 100vh;
+  padding-bottom: 100px; /* room for the floating AI chat button */
+  background: #d7aefc;
+  color: #49454f;
+  font-family: Arial, sans-serif;
+}
+
+.week-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 32px;
+}
+
+.week-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
+.week-title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 550;
+  letter-spacing: 1.1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.week-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.week-back-link {
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.week-back-link:hover {
+  text-decoration: underline;
+}
+
+.week-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.week-navigation button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 20px;
+  background: #ede7f6;
+  color: #7c4dcb;
+  font-size: 16px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.week-navigation button:hover {
+  background: #fff;
+}
+
+.week-range {
+  font-size: 18px;
+  font-weight: 550;
+}
+
+/* Fixed height, so the grid does not jump when the message appears */
+.week-status {
+  min-height: 40px;
+  padding: 10px;
+  text-align: center;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px;
+  background: #ede7f6;
+  color: #7c4dcb;
+  font-size: 17px;
+  font-weight: 550;
+}
+
+.week-day-number {
+  min-width: 30px;
+  padding: 4px;
+  border-radius: 15px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.week-day--today .week-day-number {
+  background: #7c4dcb;
+  color: #fff;
+}
+
+.week-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 8px;
+}
+
+.week-task {
+  padding: 14px 10px;
+  border: none;
+  border-radius: 16px;
+  background: #ede7f6;
+  color: inherit;
+  box-shadow: 0 1px 6px rgba(164, 114, 216, 0.1);
+  font: inherit;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.week-task:hover {
+  background: #fff;
+}
+
+/* Seven columns are unreadable on a phone: stack the days instead */
+@media (max-width: 800px) {
+  .week-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 16px;
+  }
+
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-day {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .week-tasks {
+    padding: 12px 16px;
+  }
+}

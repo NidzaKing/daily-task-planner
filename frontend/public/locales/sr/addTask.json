@@ -1,0 +1,20 @@
+{
+  "title": "Dodaj zadatak",
+  "subtitle": "Detalji zadatka",
+  "inputs": {
+    "title": "Naslov",
+    "startDate": "Početni datum",
+    "endDate": "Završni datum (opciono)",
+    "urgent": "Hitno",
+    "description": "Opis"
+  },
+  "buttons": {
+    "newTask": "Novi zadatak",
+    "saving": "Čuvanje...",
+    "cancel": "Otkaži"
+  },
+  "errors": {
+    "createFailed": "Greška pri kreiranju zadatka. Molimo pokušajte ponovo.",
+    "endBeforeStart": "Završetak ne može biti pre početka."
+  }
+}

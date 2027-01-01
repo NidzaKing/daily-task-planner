@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DailyTaskPlanner.Api/DailyTaskPlanner.Api.csproj" Id="c0c1124a-e857-4a54-80cd-370b5efc2462" />
+  <Project Path="DailyTaskPlanner.Business/DailyTaskPlanner.Business.csproj" Id="556de6cf-a9c7-4be0-a46d-328a389c207c" />
+  <Project Path="DailyTaskPlanner.Common/DailyTaskPlanner.Common.csproj" Id="c26462df-a636-498a-b0e7-ef07d2d95685" />
+  <Project Path="DailyTaskPlanner.Data/DailyTaskPlanner.Data.csproj" Id="863bd961-916f-471e-aa30-3bdb41d5fe39" />
+</Solution>

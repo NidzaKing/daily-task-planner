@@ -1,0 +1,13 @@
+{
+  "title": "AI Assistant",
+  "placeholder": "Ask me about your tasks...",
+  "clear": "Clear Chat",
+  "datePrompt": "Pick an end date (optional)",
+  "send": "Send",
+  "sending": "Sending...",
+  "thinking": "Thinking...",
+  "errors": {
+    "generic": "Sorry, I encountered an error. Please try again.",
+    "unavailable": "The AI assistant is currently unavailable. Please try again later."
+  }
+}

@@ -1,0 +1,274 @@
+/* Classes are prefixed with "month-" because Vite bundles CSS globally (see Week.css). */
+.month-page {
+  min-height: 100vh;
+  padding-bottom: 100px; /* room for the floating AI chat button */
+  background: #d7aefc;
+  color: #49454f;
+  font-family: Arial, sans-serif;
+}
+
+.month-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  padding: 24px 40px 0;
+}
+
+.month-back-link {
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.month-back-link:hover {
+  text-decoration: underline;
+}
+
+.month-avatar {
+  display: flex;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(164, 114, 216, 0.18);
+}
+
+/* Fixed height, so the calendar does not jump when the message appears */
+.month-status {
+  min-height: 40px;
+  padding: 10px;
+  text-align: center;
+}
+
+.month-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 0 16px;
+}
+
+.month-card {
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  max-width: 100%;
+  padding: 22px 24px 24px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(90, 63, 255, 0.07);
+}
+
+.month-selected-date {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Stretches over the card's side padding */
+.month-divider {
+  width: calc(100% + 48px);
+  height: 5px;
+  margin: 8px -24px;
+  border: none;
+  background: #6750a4;
+}
+
+.month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.month-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.month-nav {
+  padding: 2px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: #665400;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.month-nav:hover {
+  background: #fff5ba;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.month-day-name {
+  padding: 5px 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.month-cell {
+  position: relative;
+}
+
+.month-day {
+  position: relative;
+  width: 100%;
+  padding: 9px 0;
+  border: 2px solid transparent;
+  border-radius: 25%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.month-day:hover {
+  background: #f3e8fd;
+  color: #6750a4;
+}
+
+.month-day--selected {
+  border-color: #6750a4;
+  color: #6750a4;
+  font-weight: 600;
+}
+
+.month-day--today,
+.month-day--today:hover {
+  background: #6750a4;
+  color: #fff;
+  font-weight: 700;
+}
+
+.month-day--today.month-day--selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #6750a4;
+}
+
+/* Dot under days that have tasks (hover previews do not exist on touch screens) */
+.month-day--has-tasks::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #e6bd00;
+}
+
+.month-preview {
+  display: none;
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  z-index: 10;
+  width: 220px;
+  padding: 16px 20px 12px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(90, 63, 255, 0.25);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+@media (hover: hover) and (min-width: 600px) {
+  .month-cell:hover .month-preview {
+    display: block;
+  }
+}
+
+.month-preview ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.month-today,
+.month-panel-close {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f3e8fd;
+  color: #6750a4;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.month-today {
+  align-self: center;
+  margin-top: 16px;
+}
+
+.month-today:hover,
+.month-panel-close:hover {
+  background: #ebe0fa;
+}
+
+.month-panel {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-width: 100%;
+  padding: 28px 22px 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(90, 63, 255, 0.15);
+  animation: month-panel-in 0.22s ease-in-out;
+}
+
+@keyframes month-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+.month-panel-title {
+  margin-bottom: 8px;
+  color: #6750a4;
+  font-size: 1.13rem;
+  font-weight: bold;
+}
+
+.month-panel-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.month-task {
+  width: 100%;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.month-task:hover {
+  background: #f3e8fd;
+}
+
+.month-panel-close {
+  align-self: flex-end;
+  margin-top: 14px;
+}

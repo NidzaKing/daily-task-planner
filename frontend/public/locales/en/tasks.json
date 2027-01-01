@@ -1,0 +1,54 @@
+{
+  "header": { "title": "All Tasks" },
+  "controls": {
+    "newTask": "New task",
+    "searchPlaceholder": "Search tasks",
+    "search": "Search",
+    "clearSearch": "Clear search",
+    "actions": { "share": "Share", "delete": "Delete" }
+  },
+  "columns": {
+    "title": "Title",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "description": "Description",
+    "urgent": "Urgent"
+  },
+  "states": {
+    "loading": "Loading tasks...",
+    "empty": "No tasks found.",
+    "urgent": "Urgent"
+  },
+  "errors": {
+    "load": "Could not load your tasks. Please try again.",
+    "delete": "Could not delete the selected tasks. Please try again."
+  },
+  "confirmDelete": "Delete the selected tasks?",
+  "share": {
+    "title": { "view": "Shared tasks", "share": "Share tasks" },
+    "tabs": { "view": "View shared", "share": "Share tasks" },
+    "columns": {
+      "title": "Title",
+      "sharedBy": "Shared by",
+      "sharedWith": "Shared with",
+      "startDate": "Start date",
+      "endDate": "End date"
+    },
+    "you": "You",
+    "noShared": "No shared tasks available.",
+    "selectFriend": "Select friend:",
+    "selectUser": "Select a user",
+    "selectedTasks": "Selected tasks:",
+    "noneSelected": "No tasks selected",
+    "submit": "Share selected tasks",
+    "close": "Close",
+    "loading": "Loading...",
+    "success": "Tasks shared successfully!",
+    "errors": {
+      "load": "Could not load shared tasks.",
+      "alreadyShared": "One or more of these tasks are already shared with that user.",
+      "notFound": "One or more tasks, or the selected user, no longer exist.",
+      "generic": "Could not share the tasks. Please try again."
+    }
+  }
+}

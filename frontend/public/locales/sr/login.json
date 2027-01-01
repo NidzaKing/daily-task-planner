@@ -1,0 +1,16 @@
+{
+  "title": "Prijava",
+  "username": "Korisničko ime",
+  "password": "Lozinka",
+  "submit": "Prijavi se",
+  "loading": "Prijava u toku...",
+  "forgotPassword": "Zaboravili ste lozinku?",
+  "noAccount": "Nemate nalog?",
+  "signUp": "Registrujte se",
+  "errors": {
+    "required": "Oba polja su obavezna",
+    "invalidCredentials": "Pogrešno korisničko ime ili lozinka",
+    "network": "Server nije dostupan. Pokušajte ponovo kasnije.",
+    "generic": "Došlo je do greške. Pokušajte ponovo."
+  }
+}

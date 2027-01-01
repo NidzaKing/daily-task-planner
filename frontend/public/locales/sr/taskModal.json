@@ -1,0 +1,9 @@
+{
+  "description": "Opis",
+  "startDate": "Početni datum",
+  "endDate": "Završni datum",
+  "urgent": "Hitno",
+  "yes": "Da",
+  "no": "Ne",
+  "close": "Zatvori"
+}

@@ -1,0 +1,54 @@
+{
+  "header": { "title": "Svi zadaci" },
+  "controls": {
+    "newTask": "Novi zadatak",
+    "searchPlaceholder": "Pretraži zadatke",
+    "search": "Pretraži",
+    "clearSearch": "Obriši pretragu",
+    "actions": { "share": "Podeli", "delete": "Obriši" }
+  },
+  "columns": {
+    "title": "Naslov",
+    "startDate": "Početni datum",
+    "endDate": "Završni datum",
+    "description": "Opis",
+    "urgent": "Hitno"
+  },
+  "states": {
+    "loading": "Učitavanje zadataka...",
+    "empty": "Nema pronađenih zadataka.",
+    "urgent": "Hitno"
+  },
+  "errors": {
+    "load": "Zadaci nisu učitani. Pokušajte ponovo.",
+    "delete": "Brisanje izabranih zadataka nije uspelo. Pokušajte ponovo."
+  },
+  "confirmDelete": "Obrisati izabrane zadatke?",
+  "share": {
+    "title": { "view": "Podeljeni zadaci", "share": "Podeli zadatke" },
+    "tabs": { "view": "Pregled podeljenih", "share": "Podeli zadatke" },
+    "columns": {
+      "title": "Naslov",
+      "sharedBy": "Podelio",
+      "sharedWith": "Podeljeno sa",
+      "startDate": "Početni datum",
+      "endDate": "Završni datum"
+    },
+    "you": "Vi",
+    "noShared": "Nema podeljenih zadataka.",
+    "selectFriend": "Izaberite prijatelja:",
+    "selectUser": "Izaberite korisnika",
+    "selectedTasks": "Izabrani zadaci:",
+    "noneSelected": "Nijedan zadatak nije izabran",
+    "submit": "Podeli izabrane zadatke",
+    "close": "Zatvori",
+    "loading": "Učitavanje...",
+    "success": "Zadaci su uspešno podeljeni!",
+    "errors": {
+      "load": "Podeljeni zadaci nisu učitani.",
+      "alreadyShared": "Jedan ili više zadataka je već podeljeno sa tim korisnikom.",
+      "notFound": "Jedan ili više zadataka, ili izabrani korisnik, više ne postoje.",
+      "generic": "Deljenje zadataka nije uspelo. Pokušajte ponovo."
+    }
+  }
+}

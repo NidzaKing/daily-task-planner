@@ -1,0 +1,13 @@
+{
+  "title": "AI asistent",
+  "placeholder": "Pitaj me o svojim zadacima...",
+  "clear": "Obriši razgovor",
+  "datePrompt": "Izaberi krajnji datum (opciono)",
+  "send": "Pošalji",
+  "sending": "Slanje...",
+  "thinking": "Razmišljam...",
+  "errors": {
+    "generic": "Izvini, došlo je do greške. Pokušaj ponovo.",
+    "unavailable": "AI asistent trenutno nije dostupan. Pokušaj ponovo kasnije."
+  }
+}

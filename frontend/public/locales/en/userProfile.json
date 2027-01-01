@@ -1,0 +1,29 @@
+{
+  "title": "User Data",
+  "form": {
+    "name": "Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "username": "Username"
+  },
+  "buttons": {
+    "back": "← Go back to tasks",
+    "update": "Update User",
+    "save": "Save Changes",
+    "saving": "Saving..."
+  },
+  "messages": {
+    "loading": "Loading user data...",
+    "error": "Error fetching user data"
+  },
+  "update": {
+    "title": "Update user data",
+    "backToProfile": "← Back to profile",
+    "errors": {
+      "required": "Username and email are required",
+      "invalidEmail": "Enter a valid email address",
+      "conflict": "That username or email is already taken.",
+      "generic": "Could not save your changes. Please try again."
+    }
+  }
+}
