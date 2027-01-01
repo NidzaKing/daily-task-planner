@@ -1,6 +1,4 @@
 ﻿using System.Globalization;
-using System.Text.Encodings.Web;
-using System.Text.Json;
 using DailyTaskPlanner.Business.Prompts;
 using DailyTaskPlanner.Business.Services.Interfaces;
 using DailyTaskPlanner.Common;
@@ -25,10 +23,8 @@ public class LLMService(
     private const int MaxHistoryMessages = 10;
     private const string DateFormat = "dd/MM/yyyy";
 
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
-    {
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-    };
+    // Low temperature: answers should copy the user's data, not be creative.
+    private static readonly ChatOptions AnswerOptions = new() { Temperature = 0.2f };
 
     public async Task<ResultPackage<string>> ProcessQueryAsync(
         int userId, string query, DateOnly? endDate, CancellationToken cancellationToken = default)
@@ -70,7 +66,7 @@ public class LLMService(
 
         // ---------- Sastavljanje poruka za model ----------
         string today = DateOnly.FromDateTime(DateTime.Now).ToString(DateFormat, CultureInfo.InvariantCulture);
-        string tasksJson = BuildTasksJson(tasks);
+        List<string> taskLines = tasks.Select(FormatTask).ToList();
 
         var messages = new List<ChatMessage>
         {
@@ -81,14 +77,14 @@ public class LLMService(
             new ChatMessage(h.Role == UserRole ? ChatRole.User : ChatRole.Assistant, h.Content)));
 
         // Aktuelan spisak zadataka ide uz samo pitanje, u poslednjoj poruci.
-        messages.Add(new ChatMessage(ChatRole.User, LlmPrompts.BuildUserMessage(tasksJson, trimmedQuery)));
+        messages.Add(new ChatMessage(ChatRole.User, LlmPrompts.BuildUserMessage(taskLines, trimmedQuery)));
         // --------------------------------------------------
 
         string answer;
         try
         {
             ChatResponse response = await chatClient.GetResponseAsync(
-                messages, cancellationToken: cancellationToken);
+                messages, AnswerOptions, cancellationToken);
             answer = response.Text;
         }
         catch (Exception ex) when (
@@ -140,13 +136,24 @@ public class LLMService(
             .ExecuteUpdateAsync(s => s.SetProperty(h => h.IsDeleted, true), cancellationToken);
     }
 
-    private static string BuildTasksJson(IEnumerable<DailyTaskResponseDto> tasks) =>
-        JsonSerializer.Serialize(tasks.Select(t => new
-        {
-            t.Title,
-            t.Description,
-            StartDate = t.StartDate.ToString(DateFormat, CultureInfo.InvariantCulture),
-            DueDate = t.EndDate.ToString(DateFormat, CultureInfo.InvariantCulture),
-            t.IsUrgent
-        }), JsonOptions);
+    /// <summary>
+    /// One finished line per task. A small model copies ready text far more reliably than it converts JSON.
+    /// </summary>
+    private static string FormatTask(DailyTaskResponseDto task)
+    {
+        string dueDate = task.EndDate.ToString(DateFormat, CultureInfo.InvariantCulture);
+        string dates = task.StartDate.Date == task.EndDate.Date
+            ? $"Due: {dueDate}"
+            : $"Starts: {task.StartDate.ToString(DateFormat, CultureInfo.InvariantCulture)}, Due: {dueDate}";
+        string urgency = task.IsUrgent ? "Urgent" : "Not urgent";
+        string line = $"• {ToSingleLine(task.Title)} ({dates}) - {urgency}";
+
+        return string.IsNullOrWhiteSpace(task.Description)
+            ? line
+            : $"{line} - Details: {ToSingleLine(task.Description)}";
+    }
+
+    // Line breaks typed by the user would split one task into several lines of the list.
+    private static string ToSingleLine(string text) =>
+        string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 }
