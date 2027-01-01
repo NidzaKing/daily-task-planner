@@ -31,7 +31,7 @@ internal sealed class BearerSecuritySchemeTransformer(
             }
         };
 
-        foreach (var operation in document.Paths.Values.SelectMany(path => path.Operations))
+        foreach (var operation in document.Paths.Values.SelectMany(path => path.Operations ?? new()))
         {
             operation.Value.Security ??= [];
             operation.Value.Security.Add(new OpenApiSecurityRequirement
