@@ -493,3 +493,7 @@ $RECYCLE.BIN/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Personal working notes for Claude Code
+CLAUDE.md
+claude.md
