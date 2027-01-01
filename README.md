@@ -1,5 +1,7 @@
 # Daily Task Planner
 
+[![CI](https://github.com/NidzaKing/daily-task-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/NidzaKing/daily-task-planner/actions/workflows/ci.yml)
+
 A full-stack task planner with list, week and month views, task sharing between users, and an AI assistant that
 runs locally on [Ollama](https://ollama.com), so your tasks are not sent to a cloud AI service.
 
@@ -30,6 +32,7 @@ structure and code quality.
 | Backend | ASP.NET Core Web API (.NET 10), EF Core 10, JWT authentication, OpenAPI + Swagger UI |
 | Frontend | React 19, TypeScript, Vite, React Router, i18next |
 | Database | SQL Server (LocalDB by default) |
+| Tests and CI | xUnit, `WebApplicationFactory`, in-memory SQLite, GitHub Actions |
 | AI | Ollama with `gemma3:4b`, through OllamaSharp and `Microsoft.Extensions.AI` |
 
 ## Architecture
@@ -56,6 +59,7 @@ flowchart TB
 | `DailyTaskPlanner.Business` | Business logic, settings, AI prompts |
 | `DailyTaskPlanner.Data` | Entities, `AppDbContext`, migrations |
 | `DailyTaskPlanner.Common` | DTOs, enums and the shared result type |
+| `DailyTaskPlanner.Tests` | Integration tests |
 
 Services return a `ResultPackage<T>` for expected failures instead of throwing exceptions, and controllers turn
 those failures into standard `ProblemDetails` responses.
@@ -130,6 +134,21 @@ dotnet user-secrets set "Email:SenderPassword" "<app password>" --project DailyT
 
 The default server is Gmail, which needs an app password instead of the normal account password.
 
+## Tests
+
+From `backend/DailyTaskPlanner`:
+
+```powershell
+dotnet test
+```
+
+The tests start the real API in memory and call it over HTTP. They check the rules that matter most: a user cannot read
+or change another user's tasks, a refresh token works only once, and multi-day tasks appear in every period they
+overlap. SQL Server is replaced by in-memory SQLite, and the email server and the AI model by fakes, so no setup is
+needed.
+
+GitHub Actions runs the tests, the linter and both builds on every push to `main` and on every pull request.
+
 ## API overview
 
 All routes start with `/api`. Everything except `Auth` needs a Bearer token.
@@ -151,4 +170,4 @@ All routes start with `/api`. Everything except `Auth` needs a Bearer token.
 - If sending a reset email fails, the error can reveal that the account exists.
 - Logged-in users can see the list of all users. A friends feature would limit that.
 - Refresh tokens are stored unhashed, and there is no login rate limiting.
-- There are no automated tests or CI yet.
+- The automated tests cover the API. The frontend has no tests yet, and the migrations are not tested against SQL Server.
